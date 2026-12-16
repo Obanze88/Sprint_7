@@ -47,3 +47,5 @@
 
 ```bash
 pip3 install -r requirements.txt
+
+API tests for Sprint 7.
