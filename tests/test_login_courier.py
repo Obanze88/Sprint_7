@@ -59,7 +59,9 @@ class TestLoginCourier:
         )
 
         assert response.status_code == 400
-        assert 'message' in response.json()
+        assert response.json()['message'] == (
+            'Недостаточно данных для входа'
+        )
 
     @allure.title(
         'Нельзя авторизоваться с неправильными данными'
@@ -90,7 +92,9 @@ class TestLoginCourier:
         )
 
         assert response.status_code == 404
-        assert 'message' in response.json()
+        assert response.json()['message'] == (
+            'Учетная запись не найдена'
+        )
 
     @allure.title(
         'Нельзя авторизоваться несуществующим пользователем'
@@ -106,4 +110,6 @@ class TestLoginCourier:
         )
 
         assert response.status_code == 404
-        assert 'message' in response.json()
+        assert response.json()['message'] == (
+            'Учетная запись не найдена'
+        )

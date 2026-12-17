@@ -35,7 +35,10 @@ class TestCreateCourier:
 
         assert first_response.status_code == 201
         assert second_response.status_code == 409
-        assert 'message' in second_response.json()
+        assert second_response.json()['message'] == (
+            'Этот логин уже используется. '
+            'Попробуйте другой.'
+        )
 
     @allure.title(
         'Нельзя создать курьера без обязательного поля'
@@ -62,7 +65,10 @@ class TestCreateCourier:
         )
 
         assert response.status_code == 400
-        assert 'message' in response.json()
+        assert response.json()['message'] == (
+            'Недостаточно данных для создания '
+            'учетной записи'
+        )
 
     @allure.title(
         'Нельзя создать курьера с существующим логином'
@@ -87,4 +93,7 @@ class TestCreateCourier:
 
         assert first_response.status_code == 201
         assert second_response.status_code == 409
-        assert 'message' in second_response.json()
+        assert second_response.json()['message'] == (
+            'Этот логин уже используется. '
+            'Попробуйте другой.'
+        )

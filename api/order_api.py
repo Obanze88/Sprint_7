@@ -1,3 +1,4 @@
+import allure
 import requests
 
 from data import (
@@ -10,6 +11,7 @@ from data import (
 class OrderApi:
 
     @staticmethod
+    @allure.step('Создать заказ')
     def create_order(order_data):
         return requests.post(
             CREATE_ORDER_URL,
@@ -17,12 +19,14 @@ class OrderApi:
         )
 
     @staticmethod
+    @allure.step('Получить список заказов')
     def get_orders():
         return requests.get(
             ORDERS_LIST_URL
         )
 
     @staticmethod
+    @allure.step('Отменить заказ')
     def cancel_order(track):
         return requests.put(
             CANCEL_ORDER_URL,

@@ -1,6 +1,7 @@
 import pytest
 
 from api.courier_api import CourierApi
+from api.order_api import OrderApi
 from helpers import generate_courier_data
 
 
@@ -40,3 +41,13 @@ def created_courier():
     if response.status_code == 200:
         courier_id = response.json()['id']
         CourierApi.delete_courier(courier_id)
+
+
+@pytest.fixture
+def created_orders():
+    tracks = []
+
+    yield tracks
+
+    for track in tracks:
+        OrderApi.cancel_order(track)
